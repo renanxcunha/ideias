@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Ideias">
+<meta name="theme-color" content="#f4f6fb">
+<title>Ideias</title>
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<style>
+html,body{margin:0;height:100%;background:#f4f6fb;overflow:hidden}
+iframe{position:fixed;inset:0;width:100vw;height:100dvh;border:0}
+p{font:16px -apple-system,sans-serif;text-align:center;margin-top:40vh;color:#555}
+</style></head><body>
+<script>
+var APP='https://script.google.com/macros/s/AKfycbzT0xPpWatRNP2L811yVJbmshn0zFLGkUhbDTzYJmcMasSmXvfrDqW6SbMwKRIlk6bCyQ/exec';
+var k=(location.hash.match(/k=([^&]+)/)||[])[1];
+if(k){var f=document.createElement('iframe');f.src=APP+'?k='+encodeURIComponent(k);f.allow='clipboard-write';document.body.appendChild(f);}
+else document.body.innerHTML='<p>Acesso negado.</p>';
+</script>
+</body></html>
