@@ -11,14 +11,33 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.png">
 <style>
-html,body{margin:0;height:100%;background:#f4f6fb;overflow:hidden}
+html,body{margin:0;height:100%;background:#eef2fb;overflow:hidden}
 iframe{position:fixed;inset:0;width:100vw;height:100dvh;border:0}
+#foto{z-index:2;background:#eef2fb}
+#aviso{position:fixed;z-index:3;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(0,0,0,.72);color:#fff;font:13px -apple-system,sans-serif;padding:7px 14px;border-radius:999px}
 p{font:16px -apple-system,sans-serif;text-align:center;margin-top:40vh;color:#555}
 </style></head><body>
 <script>
 var APP='https://script.google.com/macros/s/AKfycbzT0xPpWatRNP2L811yVJbmshn0zFLGkUhbDTzYJmcMasSmXvfrDqW6SbMwKRIlk6bCyQ/exec';
+var CHAVE_FOTO='ideias_foto';
 var k=(location.hash.match(/k=([^&]+)/)||[])[1];
-if(k){var f=document.createElement('iframe');f.src=APP+'?k='+encodeURIComponent(k);f.allow='clipboard-write';document.body.appendChild(f);}
+function tirarFoto(){var a=document.getElementById('foto'),b=document.getElementById('aviso');if(a)a.remove();if(b)b.remove();}
+if(k){
+  // mostra na hora a última tela guardada (só leitura) enquanto o Google abre o app
+  var html=null;try{html=localStorage.getItem(CHAVE_FOTO);}catch(e){}
+  if(html){
+    var s=document.createElement('iframe');s.id='foto';s.setAttribute('sandbox','');s.srcdoc=html;document.body.appendChild(s);
+    var av=document.createElement('div');av.id='aviso';av.textContent='Atualizando…';document.body.appendChild(av);
+    setTimeout(tirarFoto,25000);
+  }
+  window.addEventListener('message',function(e){
+    if(!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin))return;
+    var d=e.data||{};
+    if(d.tipo==='ideias-foto'&&typeof d.html==='string'&&d.html.length<3000000){try{localStorage.setItem(CHAVE_FOTO,d.html);}catch(x){}}
+    if(d.tipo==='ideias-pronto')tirarFoto();
+  });
+  var f=document.createElement('iframe');f.src=APP+'?k='+encodeURIComponent(k);f.allow='clipboard-write';document.body.insertBefore(f,document.body.firstChild);
+}
 else document.body.innerHTML='<p>Acesso negado.</p>';
 </script>
 </body></html>
