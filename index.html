@@ -26,8 +26,9 @@ if(k){
   // mostra na hora a última tela guardada (só leitura) enquanto o Google abre o app
   var html=null;try{html=localStorage.getItem(CHAVE_FOTO);}catch(e){}
   if(html){
+    // marca no topo, bem pequeno, que é a última lista guardada (o app troca por "atualizado HH:MM" quando abre)
+    html=html.replace(/<span id="estado"[^>]*>[^<]*<\/span>/,'<span id="estado" style="font-size:10px;color:#ff9500">· última lista</span>');
     var s=document.createElement('iframe');s.id='foto';s.setAttribute('sandbox','');s.srcdoc=html;document.body.appendChild(s);
-    var av=document.createElement('div');av.id='aviso';av.textContent='Atualizando…';document.body.appendChild(av);
     setTimeout(tirarFoto,25000);
   }
   window.addEventListener('message',function(e){
